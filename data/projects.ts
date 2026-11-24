@@ -10,7 +10,31 @@ export type Project = {
   timeline: string;
   stack: string[];
   features: string[];
-  variant: "certus" | "smilecare" | "novatech";
+
+  // Optional project images. Use paths relative to /public.
+  // Example: "/images/projects/certus/thumbnail.webp"
+  thumbnail?: string;
+  coverImage?: string;
+  gallery?: string[];
+
+  // Optional case-study sections for the project detail page.
+  problem?: string;
+  solution?: string;
+  frontendResponsibilities?: string[];
+  backendResponsibilities?: string[];
+  technicalImplementation?: string;
+  challenges?: string[];
+
+  variant:
+    | "certus"
+    | "friday-planner"
+    | "pepsi"
+    | "hris"
+    | "hertz"
+    | "medisync"
+    | "arcreatives"
+    | "smilecare"
+    | "novatech";
   theme: "dark" | "light";
 };
 
@@ -22,11 +46,26 @@ export const projects: Project[] = [
     category: "Web Experience",
     year: "2026",
 
-    description:
-      "A tool for migrating SAP master data. Business users upload Excel spreadsheets of master data which are then processed and validated for integration into the SAP system.",
+    // Add image files under public/images/projects/certus/
+    thumbnail: "/images/confidential-logo.jpg",
+    coverImage: "/images/confidential-logo.jpg",
+    // gallery: [
+    //   "/images/projects/certus/dashboard.webp",
+    //   "/images/projects/certus/validation.webp",
+    // ],
 
     overview:
-      "CERTUS is a tool for migrating SAP master data. Users upload Excel spreadsheets of products, bills of material, vendors and customers. The system checks them against reference rules, people fix errors and approve the data, and it then produces files ready to import into SAP ECC or S/4HANA. An AI assistant helps explain and fix errors.",
+      "Certus simplifies SAP data migration by allowing users to upload existing spreadsheet data and automatically map its columns to the required SAP fields. It provides data cleaning and transformation capabilities, including code conversion and missing value handling, while performing validation checks for required fields, duplicates, field lengths, and invalid values. Errors are highlighted directly in the original spreadsheet, making it easier to identify and resolve data issues. Once all validations are passed, users can generate a clean, SAP-ready file for import.",
+
+    problem:
+      "Preparing business data for SAP migration can involve inconsistent spreadsheets, manual column mapping, data cleanup, and repeated validation. These steps make it harder to identify errors and prepare reliable import files.",
+    solution:
+      "Certus brings spreadsheet upload, column mapping, data cleaning, transformation, validation, and SAP-ready file generation into one workflow. It highlights detected errors in the source spreadsheet so users can review and correct them.",
+    technicalImplementation:
+      "The project uses RedwoodJS and React for the application interface, GraphQL for the API layer, TypeScript for application code, Tailwind CSS for styling, and PostgreSQL for data storage.",
+
+    description:
+      "Certus is a data validation and transformation platform that streamlines the process of preparing business data for SAP migration. It helps businesses ensure their product, supplier, and customer records are properly mapped, cleaned, and validated before being imported into SAP.",
 
     role: "Design & Development",
     timeline: "2026",
@@ -59,11 +98,23 @@ export const projects: Project[] = [
     category: "Web Experience",
     year: "2025",
 
+    // Add image files under public/images/projects/friday-planner/
+       thumbnail: "/images/confidential-logo.jpg",
+    // coverImage: "/images/projects/friday-planner/cover.webp",
+    // gallery: ["/images/projects/friday-planner/dashboard.webp"],
+
     description:
-      "A centralized project management tool that helps Project Managers oversee projects, review consultant records, and manage project assignments and related data.",
+      "PM Planner is an internal workforce planning and resource management platform designed to help organizations manage consultant assignments, project staffing, and workforce capacity. It provides a centralized system for tracking consultants, customer projects, mandays allocation, and resource availability, helping management make informed staffing decisions.",
 
     overview:
-      "Friday Planner is a healthcare website concept focused on accessibility, clarity, and trust. The interface was structured to make important information easy to discover while maintaining a clean and approachable visual system.",
+      "PM Planner streamlines consultant and project resource management by providing tools to maintain consultant profiles, employment records, skills, certifications, and work status. It allows users to manage customers and projects, define SAP module requirements, and assign consultants based on project needs and available capacity. The platform also includes an assignment approval workflow, holiday calendar management, and capacity analytics to monitor mandays allocation across projects. Additionally, it offers various management reports with CSV export functionality, role-based access control, and activity logs to track user access and record changes.",
+
+    problem:
+      "Organizations need a centralized way to keep track of consultant profiles, customer projects, staffing assignments, and workforce capacity. Without consolidated information, resource planning and staffing decisions become harder to coordinate.",
+    solution:
+      "PM Planner centralizes consultant and project information and supports assignment workflows, approval, holiday management, capacity analytics, management reports, CSV exports, role-based access, and activity logs.",
+    technicalImplementation:
+      "The supplied project details identify WordPress, Gutenberg, GenerateBlocks, and CSS as the technologies used. The available description does not specify a separate API architecture or database design.",
 
     role: "Web Design & Development",
     timeline: "2025",
@@ -89,11 +140,23 @@ export const projects: Project[] = [
     category: "Technology",
     year: "2026",
 
+    // Add image files under public/images/projects/pepsi/
+        thumbnail: "/images/confidential-logo.jpg",
+    // coverImage: "/images/projects/pepsi/cover.webp",
+    // gallery: ["/images/projects/pepsi/screen-01.webp"],
+
     description:
-      "A CMS-based web tool designed to generate request-specific data for SAP-related processes, streamlining data preparation and supporting business operations.",
+      "specific business requirements. Built around a content management system (CMS), it allows users to organize and maintain structured information, making data preparation more efficient and consistent. Its purpose is to simplify SAP-related processes by providing an accessible and organized way to handle business data requests.",
 
     overview:
-      "Pepsi Philippines is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+      "A CMS-powered web application designed to generate request-specific data for SAP-related business processes. It simplifies data preparation through structured content management and automated data generation, helping streamline internal workflows and support business operations.",
+
+    problem:
+      "Preparing request-specific data for SAP-related business processes can require information to be organized consistently around different business requirements.",
+    solution:
+      "The CMS-powered application organizes structured information and supports automated generation of request-specific data to help streamline internal business workflows.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, JavaScript, and Microsoft SQL Server. The available project description does not provide further details about API design or database architecture.",
 
     role: "Web Design & Development",
     timeline: "2026",
@@ -114,19 +177,32 @@ export const projects: Project[] = [
 
   {
     number: "04",
-    slug: "peoplecore",
-    title: "People Core",
+    slug: "hris",
+    title: "Human Resources Information System (HRIS)",
     category: "Technology",
     year: "2026",
 
+    // Add image files under public/images/projects/hris/
+    // thumbnail: "/images/projects/hris/thumbnail.webp",
+    // coverImage: "/images/projects/hris/cover.webp",
+    // gallery: ["/images/projects/hris/dashboard.webp"],
+
     description:
-      "A web-based HR management platform that streamlines employee records, attendance tracking, leave management, and workforce administration in one centralized system.",
+      "The system simplifies HR operations by providing tools for managing employee profiles, personal information, employment details, departments, positions, and other workforce-related records. It helps HR personnel maintain organized employee data, reduce manual administrative tasks, and improve access to important workforce information. With centralized data management and streamlined workflows, HRIS supports more efficient human resource operations and better workforce administration.",
 
     overview:
-      "PeopleCore is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+      "HRIS is a centralized Human Resource Information System designed to streamline employee management and HR operations. It provides organizations with an efficient way to manage employee records, monitor employment information, and organize essential human resource processes through a unified platform.",
+
+    problem:
+      "HR teams need an organized way to maintain employee profiles, personal information, employment details, departments, positions, and other workforce records.",
+    solution:
+      "HRIS provides a centralized platform for managing employee information and supporting more organized human resource operations.",
+    technicalImplementation:
+      "The project uses RedwoodJS, React, GraphQL, TypeScript, Tailwind CSS, and PostgreSQL. The supplied details do not describe specific API endpoints or database relationships.",
 
     role: "Web Design & Development",
     timeline: "2026",
+
     stack: [
       "RedwoodJS",
       "React",
@@ -144,7 +220,7 @@ export const projects: Project[] = [
       "Clean and maintainable styling",
     ],
 
-    variant: "peoplecore",
+    variant: "hris",
     theme: "dark",
   },
 
@@ -155,11 +231,23 @@ export const projects: Project[] = [
     category: "Technology",
     year: "2023",
 
+    // Add image files under public/images/projects/hertz/
+        thumbnail: "/images/confidential-logo.jpg",
+    // coverImage: "/images/projects/hertz/cover.webp",
+    // gallery: ["/images/projects/hertz/vehicles.webp"],
+
     description:
-      "A user-friendly car rental website that simplifies vehicle discovery, rental rate inquiries, location selection, and online reservations for personal and business travel.",
+      "The platform offers a seamless vehicle rental experience through an online booking system where customers can browse available vehicles, review rental details, and select their preferred rental locations and schedules. It supports various transportation services, including self-drive rentals, chauffeur-driven services, and long-term vehicle leasing. With its vehicle selection, flexible booking options, and nationwide branch network, Hertz Philippines makes arranging transportation more accessible and convenient for both personal and business travel.",
 
     overview:
-      "Hertz Philippines is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+      "Hertz Philippines is a car rental and mobility platform that provides convenient transportation solutions for individuals and businesses. It allows customers to explore vehicle options, check rental rates, choose pick-up and drop-off locations, and make online reservations for their travel needs.",
+
+    problem:
+      "Customers need a convenient way to explore rental vehicles, compare rental details, choose locations and schedules, and arrange transportation.",
+    solution:
+      "The platform provides vehicle browsing and online reservations, with options covering self-drive rentals, chauffeur-driven services, and long-term vehicle leasing.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Specific API architecture and database implementation details were not included in the project information.",
 
     role: "Web Design & Development",
     timeline: "2023",
@@ -174,7 +262,7 @@ export const projects: Project[] = [
       "Clean and maintainable styling",
     ],
 
-    variant: "peoplecore",
+    variant: "hertz",
     theme: "dark",
   },
 
@@ -185,11 +273,23 @@ export const projects: Project[] = [
     category: "Technology",
     year: "2023",
 
+    // Add image files under public/images/projects/medisync/
+    // thumbnail: "/images/projects/medisync/thumbnail.webp",
+    // coverImage: "/images/projects/medisync/cover.webp",
+    // gallery: ["/images/projects/medisync/dashboard.webp"],
+
     description:
       "A healthcare management platform that streamlines patient records, appointment scheduling, and medical billing for clinics and hospitals.",
 
     overview:
       "MediSync is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+
+    problem:
+      "Clinics and hospitals need to coordinate patient records, appointment scheduling, and medical billing as part of their healthcare management workflows.",
+    solution:
+      "MediSync is described as a healthcare management platform intended to bring patient records, appointment scheduling, and medical billing into a streamlined system.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Further details about its architecture, APIs, and database structure were not provided.",
 
     role: "Web Design & Development",
     timeline: "2023",
@@ -204,7 +304,7 @@ export const projects: Project[] = [
       "Clean and maintainable styling",
     ],
 
-    variant: "peoplecore",
+    variant: "medisync",
     theme: "dark",
   },
 
@@ -215,11 +315,23 @@ export const projects: Project[] = [
     category: "Technology",
     year: "2023",
 
+    // Add image files under public/images/projects/novatech/
+    thumbnail: "/images/novatech/novatech.png",
+    // coverImage: "/images/projects/novatech/cover.webp",
+    // gallery: ["/images/projects/novatech/home.webp"],
+
     description:
       "A technology solutions company website that showcases innovative products, services, and industry expertise.",
 
     overview:
       "NovaTech is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+
+    problem:
+      "A technology solutions company needs a clear online presence to communicate its products, services, and industry expertise.",
+    solution:
+      "NovaTech presents company information through a website focused on structured content, clear navigation, and a modern visual language.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Further details about architecture, APIs, and database structure were not provided.",
 
     role: "Web Design & Development",
     timeline: "2023",
@@ -234,7 +346,7 @@ export const projects: Project[] = [
       "Clean and maintainable styling",
     ],
 
-    variant: "peoplecore",
+    variant: "novatech",
     theme: "dark",
   },
 
@@ -245,11 +357,23 @@ export const projects: Project[] = [
     category: "Technology",
     year: "2023",
 
+    // Add image files under public/images/projects/smilecare/
+    // thumbnail: "/images/projects/smilecare/thumbnail.webp",
+    // coverImage: "/images/projects/smilecare/cover.webp",
+    // gallery: ["/images/projects/smilecare/home.webp"],
+
     description:
       "A modern dental clinic website that provides information about services, appointment booking, and patient resources.",
 
     overview:
       "SmileCare Dental Clinic is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+
+    problem:
+      "A dental clinic needs a clear online destination where visitors can find information about its services, appointment booking, and patient resources.",
+    solution:
+      "SmileCare Dental Clinic is described as a clinic website concept focused on structured content, clear navigation, and a modern visual presentation.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Further details about architecture, APIs, and database structure were not provided.",
 
     role: "Web Design & Development",
     timeline: "2023",
@@ -264,7 +388,49 @@ export const projects: Project[] = [
       "Clean and maintainable styling",
     ],
 
-    variant: "peoplecore",
+    variant: "smilecare",
+    theme: "dark",
+  },
+
+  {
+    number: "09",
+    slug: "ar-creatives",
+    title: "AR Creatives",
+    category: "Technology",
+    year: "2023",
+
+    // Add image files under public/images/projects/arcreatives/
+    thumbnail: "/images/arcreatives/arcreatives.png",
+    // coverImage: "/images/projects/arcreatives/cover.webp",
+    // gallery: ["/images/projects/arcreatives/home.webp"],
+
+    description:
+      "AR Creatives provides information about services, appointment booking, and patient resources.",
+
+    overview:
+      "AR Creatives is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+
+    problem:
+      "The supplied project description does not identify a specific business or user problem beyond the need to present information about the company's services.",
+    solution:
+      "AR Creatives is presented as a website providing information about services, with an emphasis on structured content, clear navigation, and a modern visual presentation.",
+    technicalImplementation:
+      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Further details about architecture, APIs, and database structure were not provided.",
+
+    role: "Web Design & Development",
+    timeline: "2023",
+
+    stack: ["PHP", "Laravel", "Vuejs", "Jquery", "MySQL"],
+
+    features: [
+      "Structured technology-focused content",
+      "Responsive page layouts",
+      "Reusable website sections",
+      "Clear information hierarchy",
+      "Clean and maintainable styling",
+    ],
+
+    variant: "arcreatives",
     theme: "dark",
   },
 ];
