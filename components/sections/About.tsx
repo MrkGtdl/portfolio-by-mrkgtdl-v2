@@ -10,7 +10,12 @@ import FlowingMenu from "@/components/ui/FlowingMenu";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const demoItems = [
+type FlowingMenuItem = {
+  text: string;
+  image: string[];
+};
+
+const demoItems: FlowingMenuItem[] = [
   {
     text: "Frontend Development",
     image: [

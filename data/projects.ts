@@ -459,25 +459,20 @@ export const projects: Project[] = [
     // coverImage: "/images/projects/arcreatives/cover.webp",
     // gallery: ["/images/projects/arcreatives/home.webp"],
 
+    overview:
+      "A creative portfolio website designed to showcase sports photography, highlight visual content, and present social media marketing services. It provides a platform for displaying photography collections, featuring creative projects, and communicating service offerings through an engaging and visually focused experience.",
 
-role: "Full Stack Developer",
+    problem:
+      "Photographers and creative professionals need an effective online presence to showcase their work and attract potential clients. Relying solely on social media platforms can make it difficult to organize portfolios, establish a distinct brand identity, and present services in a professional and centralized space.",
 
-overview:
-  "A creative portfolio website designed to showcase sports photography, highlight visual content, and present social media marketing services. It provides a platform for displaying photography collections, featuring creative projects, and communicating service offerings through an engaging and visually focused experience.",
+    solution:
+      "I developed a dedicated portfolio website that brings sports photography, creative content, and social media marketing services together in one platform. It provides an organized way to showcase visual work, communicate service offerings, and establish a professional online presence.",
 
-problem:
-  "Photographers and creative professionals need an effective online presence to showcase their work and attract potential clients. Relying solely on social media platforms can make it difficult to organize portfolios, establish a distinct brand identity, and present services in a professional and centralized space.",
+    technicalImplementation:
+      "As the Full Stack Developer, I handled the website's planning, design, and development, focusing on creating a visually engaging interface, responsive layouts, and an organized structure for presenting photography and marketing services.",
 
-solution:
-  "I developed a dedicated portfolio website that brings sports photography, creative content, and social media marketing services together in one platform. It provides an organized way to showcase visual work, communicate service offerings, and establish a professional online presence.",
-
-technicalImplementation:
-  "As the Full Stack Developer, I handled the website's planning, design, and development, focusing on creating a visually engaging interface, responsive layouts, and an organized structure for presenting photography and marketing services.",
-
-description:
-  "A creative portfolio website focused on sports photography and social media marketing. It serves as a digital showcase for visual content, photography projects, and marketing services, helping establish a professional online presence and connect with potential clients.",
-
-
+    description:
+      "A creative portfolio website focused on sports photography and social media marketing. It serves as a digital showcase for visual content, photography projects, and marketing services, helping establish a professional online presence and connect with potential clients.",
     role: "Web Design & Development",
     timeline: "2023",
 

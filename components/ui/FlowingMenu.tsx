@@ -1,10 +1,37 @@
+
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { gsap } from "gsap";
 import { Icon } from "@iconify/react";
 
 import "./FlowingMenu.css";
+
+export type FlowingMenuItem = {
+  text: string;
+  image?: string | string[];
+};
+
+type FlowingMenuProps = {
+  items?: FlowingMenuItem[];
+  speed?: number;
+  textColor?: string;
+  bgColor?: string;
+  marqueeBgColor?: string;
+  marqueeTextColor?: string;
+  borderColor?: string;
+};
+
+type MenuItemProps = {
+  text: string;
+  image?: string | string[];
+  speed: number;
+  textColor: string;
+  marqueeBgColor: string;
+  marqueeTextColor: string;
+  borderColor: string;
+};
 
 function FlowingMenu({
   items = [],
@@ -14,7 +41,7 @@ function FlowingMenu({
   marqueeBgColor = "#fff",
   marqueeTextColor = "#120F17",
   borderColor = "#fff",
-}) {
+}: FlowingMenuProps) {
   return (
     <div className="menu-wrap" style={{ backgroundColor: bgColor }}>
       <nav className="menu">
@@ -42,11 +69,11 @@ function MenuItem({
   marqueeBgColor,
   marqueeTextColor,
   borderColor,
-}) {
-  const itemRef = useRef(null);
-  const marqueeRef = useRef(null);
-  const marqueeInnerRef = useRef(null);
-  const animationRef = useRef(null);
+}: MenuItemProps) {
+  const itemRef = useRef<HTMLDivElement | null>(null);
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+  const marqueeInnerRef = useRef<HTMLDivElement | null>(null);
+  const animationRef = useRef<gsap.core.Tween | null>(null);
 
   const [repetitions, setRepetitions] = useState(4);
 
@@ -55,19 +82,33 @@ function MenuItem({
     ease: "expo",
   };
 
-  const findClosestEdge = (mouseX, mouseY, width, height) => {
-    const topDistance = distMetric(mouseX, mouseY, width / 2, 0);
-
-    const bottomDistance = distMetric(mouseX, mouseY, width / 2, height);
-
-    return topDistance < bottomDistance ? "top" : "bottom";
-  };
-
-  const distMetric = (x, y, x2, y2) => {
+  const distMetric = (
+    x: number,
+    y: number,
+    x2: number,
+    y2: number
+  ) => {
     const xDiff = x - x2;
     const yDiff = y - y2;
 
     return xDiff * xDiff + yDiff * yDiff;
+  };
+
+  const findClosestEdge = (
+    mouseX: number,
+    mouseY: number,
+    width: number,
+    height: number
+  ) => {
+    const topDistance = distMetric(mouseX, mouseY, width / 2, 0);
+    const bottomDistance = distMetric(
+      mouseX,
+      mouseY,
+      width / 2,
+      height
+    );
+
+    return topDistance < bottomDistance ? "top" : "bottom";
   };
 
   useEffect(() => {
@@ -76,7 +117,9 @@ function MenuItem({
 
       if (!inner) return;
 
-      const content = inner.querySelector(".marquee__part");
+      const content = inner.querySelector<HTMLElement>(
+        ".marquee__part"
+      );
 
       if (!content) return;
 
@@ -103,7 +146,9 @@ function MenuItem({
 
     if (!inner) return;
 
-    const content = inner.querySelector(".marquee__part");
+    const content = inner.querySelector<HTMLElement>(
+      ".marquee__part"
+    );
 
     if (!content) return;
 
@@ -122,11 +167,16 @@ function MenuItem({
 
     return () => {
       animationRef.current?.kill();
+      animationRef.current = null;
     };
   }, [text, image, repetitions, speed]);
 
-  const handleMouseEnter = (ev) => {
-    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current) {
+  const handleMouseEnter = (ev: MouseEvent<HTMLDivElement>) => {
+    if (
+      !itemRef.current ||
+      !marqueeRef.current ||
+      !marqueeInnerRef.current
+    ) {
       return;
     }
 
@@ -139,13 +189,29 @@ function MenuItem({
 
     gsap
       .timeline({ defaults: animationDefaults })
-      .set(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
-      .set(marqueeInnerRef.current, { y: edge === "top" ? "101%" : "-101%" }, 0)
-      .to([marqueeRef.current, marqueeInnerRef.current], { y: "0%" }, 0);
+      .set(
+        marqueeRef.current,
+        { y: edge === "top" ? "-101%" : "101%" },
+        0
+      )
+      .set(
+        marqueeInnerRef.current,
+        { y: edge === "top" ? "101%" : "-101%" },
+        0
+      )
+      .to(
+        [marqueeRef.current, marqueeInnerRef.current],
+        { y: "0%" },
+        0
+      );
   };
 
-  const handleMouseLeave = (ev) => {
-    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current) {
+  const handleMouseLeave = (ev: MouseEvent<HTMLDivElement>) => {
+    if (
+      !itemRef.current ||
+      !marqueeRef.current ||
+      !marqueeInnerRef.current
+    ) {
       return;
     }
 
@@ -158,14 +224,26 @@ function MenuItem({
 
     gsap
       .timeline({ defaults: animationDefaults })
-      .to(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
-      .to(marqueeInnerRef.current, { y: edge === "top" ? "101%" : "-101%" }, 0);
+      .to(
+        marqueeRef.current,
+        { y: edge === "top" ? "-101%" : "101%" },
+        0
+      )
+      .to(
+        marqueeInnerRef.current,
+        { y: edge === "top" ? "101%" : "-101%" },
+        0
+      );
   };
 
   const isIconArray = Array.isArray(image);
 
   return (
-    <div className="menu__item" ref={itemRef} style={{ borderColor }}>
+    <div
+      className="menu__item"
+      ref={itemRef}
+      style={{ borderColor }}
+    >
       <div
         className="menu__item-link"
         onMouseEnter={handleMouseEnter}
@@ -212,7 +290,10 @@ function MenuItem({
                   <div
                     className="marquee__img"
                     style={{
-                      backgroundImage: image ? `url("${image}")` : "none",
+                      backgroundImage:
+                        typeof image === "string" && image
+                          ? `url("${image}")`
+                          : "none",
                     }}
                   />
                 )}

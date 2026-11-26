@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 import SlingButton from "@/components/ui/SlingButton";
 
@@ -75,7 +77,9 @@ export default function BackToTop() {
         wellColor="#18181b"
         bandColor="#71717a"
         ariaLabel="Back to top"
-      />
+      >
+        <ArrowUp size={20} strokeWidth={2} />
+      </SlingButton>
     </div>
   );
 }
