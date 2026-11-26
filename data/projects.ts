@@ -26,6 +26,7 @@ export type Project = {
   challenges?: string[];
 
   variant:
+    | "vendor"
     | "certus"
     | "friday-planner"
     | "pepsi"
@@ -39,8 +40,62 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
+    {
     number: "01",
+    slug: "vendor-accreditation",
+    title: "Vendor Accreditation Portal",
+    category: "Web Experience",
+    year: "2026",
+
+    // Add image files under public/images/projects/certus/
+    thumbnail: "/images/confidential-logo.jpg",
+    coverImage: "/images/confidential-logo.jpg",
+    // gallery: [
+    //   "/images/projects/certus/dashboard.webp",
+    //   "/images/projects/certus/validation.webp",
+    // ],
+
+    
+    overview:
+      "The platform streamlines vendor onboarding by allowing companies to register new suppliers, submit required information and documents, and manage the review and approval process. It provides a centralized workflow for verifying vendor details, tracking application statuses, and maintaining up-to-date supplier records. By replacing manual email communication and spreadsheet-based tracking, it helps ensure a more organized and transparent vendor management process.",
+
+    problem:
+      "Managing new vendor registrations often involves scattered email conversations, manual document collection, spreadsheet tracking, and inconsistent approval processes. These challenges make it difficult to monitor application progress, verify supplier information, and maintain accurate vendor records.",
+
+    solution:
+      "The system brings vendor registration, document submission, information review, approval workflows, and supplier record management into one centralized platform. It allows companies to track onboarding progress, review vendor details, manage approval decisions, and keep supplier information updated.",
+
+    technicalImplementation:
+      "The project uses [Technology Stack] for the application interface, backend services, API development, and data storage.",
+
+    description:
+      "A vendor onboarding and management platform that simplifies how companies register, verify, approve, and manage their suppliers. It replaces disconnected email threads and spreadsheets with a centralized workflow, helping businesses improve visibility, streamline approval processes, and maintain accurate vendor information.",
+    role: "Lead Developer",
+    timeline: "2026",
+
+    stack: [
+      "RedwoodJS",
+      "React",
+      "GraphQL",
+      "TypeScript",
+      "Tailwind CSS",
+      "Postgres",
+    ],
+
+    features: [
+      "Responsive interface across desktop, tablet, and mobile",
+      "Reusable component-based architecture",
+      "Smooth interaction and scroll-based motion",
+      "Structured content hierarchy",
+      "Performance-conscious frontend implementation",
+    ],
+
+    variant: "vendor",
+    theme: "dark",
+  },
+
+  {
+    number: "02",
     slug: "certus",
     title: "CERTUS",
     category: "Web Experience",
@@ -92,7 +147,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "02",
+    number: "03",
     slug: "friday-planner",
     title: "Friday Planner",
     category: "Web Experience",
@@ -134,7 +189,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "03",
+    number: "04",
     slug: "pepsi",
     title: "Pepsi Philippines",
     category: "Technology",
@@ -176,7 +231,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "04",
+    number: "05",
     slug: "hris",
     title: "Human Resources Information System (HRIS)",
     category: "Technology",
@@ -225,7 +280,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "05",
+    number: "06",
     slug: "hertz-philippines",
     title: "Hertz Philippines",
     category: "Technology",
@@ -267,7 +322,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "06",
+    number: "07",
     slug: "medisync",
     title: "MediSync",
     category: "Technology",
@@ -309,7 +364,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "07",
+    number: "08",
     slug: "novatech",
     title: "NovaTech",
     category: "Technology",
@@ -351,7 +406,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "08",
+    number: "09",
     slug: "smilecare-dental-clinic",
     title: "SmileCare Dental Clinic",
     category: "Technology",
@@ -393,7 +448,7 @@ export const projects: Project[] = [
   },
 
   {
-    number: "09",
+    number: "10",
     slug: "ar-creatives",
     title: "AR Creatives",
     category: "Technology",
@@ -404,19 +459,68 @@ export const projects: Project[] = [
     // coverImage: "/images/projects/arcreatives/cover.webp",
     // gallery: ["/images/projects/arcreatives/home.webp"],
 
-    description:
-      "AR Creatives provides information about services, appointment booking, and patient resources.",
+
+role: "Full Stack Developer",
+
+overview:
+  "A creative portfolio website designed to showcase sports photography, highlight visual content, and present social media marketing services. It provides a platform for displaying photography collections, featuring creative projects, and communicating service offerings through an engaging and visually focused experience.",
+
+problem:
+  "Photographers and creative professionals need an effective online presence to showcase their work and attract potential clients. Relying solely on social media platforms can make it difficult to organize portfolios, establish a distinct brand identity, and present services in a professional and centralized space.",
+
+solution:
+  "I developed a dedicated portfolio website that brings sports photography, creative content, and social media marketing services together in one platform. It provides an organized way to showcase visual work, communicate service offerings, and establish a professional online presence.",
+
+technicalImplementation:
+  "As the Full Stack Developer, I handled the website's planning, design, and development, focusing on creating a visually engaging interface, responsive layouts, and an organized structure for presenting photography and marketing services.",
+
+description:
+  "A creative portfolio website focused on sports photography and social media marketing. It serves as a digital showcase for visual content, photography projects, and marketing services, helping establish a professional online presence and connect with potential clients.",
+
+
+    role: "Web Design & Development",
+    timeline: "2023",
+
+    stack: ["PHP", "Laravel", "Vuejs", "Jquery", "MySQL"],
+
+    features: [
+      "Structured technology-focused content",
+      "Responsive page layouts",
+      "Reusable website sections",
+      "Clear information hierarchy",
+      "Clean and maintainable styling",
+    ],
+
+    variant: "arcreatives",
+    theme: "dark",
+  },
+
+    {
+    number: "11",
+    slug: "inventory",
+    title: "Inventory Management System",
+    category: "Technology",
+    year: "2023",
+
+    // Add image files under public/images/projects/arcreatives/
+    // thumbnail: "/images/arcreatives/arcreatives.png",
+    // coverImage: "/images/projects/arcreatives/cover.webp",
+    // gallery: ["/images/projects/arcreatives/home.webp"],
 
     overview:
-      "AR Creatives is a technology-focused website concept built around structured content, clear navigation, and a modern visual language. The goal was to create a professional digital presence without sacrificing usability.",
+      "A personal project focused on simplifying inventory management through a centralized platform for tracking products, stock levels, and inventory movements. It allows users to manage product records, monitor stock availability, and record incoming and outgoing items. The system aims to provide a more organized approach to inventory tracking while reducing reliance on manual records and spreadsheets.",
 
     problem:
-      "The supplied project description does not identify a specific business or user problem beyond the need to present information about the company's services.",
-    solution:
-      "AR Creatives is presented as a website providing information about services, with an emphasis on structured content, clear navigation, and a modern visual presentation.",
-    technicalImplementation:
-      "The supplied technology stack is PHP, Laravel, Vue.js, jQuery, and MySQL. Further details about architecture, APIs, and database structure were not provided.",
+      "Managing inventory manually can become difficult as product records and stock movements increase. Relying on spreadsheets or manual tracking can lead to inaccurate stock counts, outdated information, and difficulties monitoring product availability.",
 
+    solution:
+      "I developed a centralized inventory management solution that brings product management, stock monitoring, and inventory tracking into one platform. It provides an organized way to manage product information, record stock movements, and maintain updated inventory records.",
+
+    technicalImplementation:
+      "As the Lead Developer, I handled the system's planning, architecture, and development, including implementing its core features and designing workflows to support efficient inventory management.",
+
+    description:
+      "An independently developed Inventory Management System designed to simplify product management and stock tracking. The platform provides a centralized way to monitor inventory levels, manage product records, and track stock movements, helping create a more organized and efficient inventory management process.",
     role: "Web Design & Development",
     timeline: "2023",
 
